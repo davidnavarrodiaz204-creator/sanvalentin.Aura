@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Aura 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffe4ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* corazones flotantes */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  position: relative;
+  width: 360px;
+  z-index: 10;
+}
+
+h1 {
+  color: #e91e63;
+}
+
+.tulips {
+  font-size: 50px;
+  margin: 10px 0;
+}
+
+.sub {
+  color: #777;
+  font-size: 14px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #e91e63;
+  color: white;
+}
+
+#no {
+  background: #bbb;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+#message {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Aura 💖</h1>
+  <p class="sub">Tengo algo muy importante que preguntarte...</p>
+
+  <div class="tulips">🌷🌷🌷</div>
+
+  <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+  <button id="yes">Sí 💖</button>
+  <button id="no">No 😢</button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+
+let noCount = 0;
+
+// posición inicial del NO
+noBtn.style.top = "290px";
+noBtn.style.left = "190px";
+
+// botón NO huye 😈
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 260;
+  const y = Math.random() * 220;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+noBtn.addEventListener("click", () => {
+  noCount++;
+
+  if (noCount === 1) {
+    message.innerHTML = "🥺 ¿Por qué no, Aura?";
+  } else if (noCount === 2) {
+    message.innerHTML = "💔 Me romperías el corazón...";
+  } else if (noCount === 3) {
+    alert("⚠️ ALERTA DEL CORAZÓN 💘");
+  } else {
+    message.innerHTML = "😏 Sabes que quieres decir que sí...";
+  }
+});
+
+// botón SÍ 💖
+yesBtn.addEventListener("click", () => {
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+
+  message.innerHTML = `
+    💖 Negrita, gracias por existir 💖<br><br>
+    Cada día contigo es magico,<br>
+    y este es nuestro gran amor no necesito una fecha<br>
+    para elegirte.<br><br>
+    <strong>Te amo 🌷</strong><br><br>
+    — Con amor, tu serrano 💘
+  `;
+});
+
+// crear corazones flotantes 💕
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}, 400);
+</script>
+
+</body>
+</html>
